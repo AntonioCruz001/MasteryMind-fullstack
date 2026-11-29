@@ -22,7 +22,7 @@
   /* Links de Navegação (Abas e Menus) */
   --color-brandNavBg: #368695;
   --color-brandNavHoverBg: #1fb3b0;
-  --color-brandNavActiveBg:#22c2bf;
+  --color-brandNavActiveBg: #22c2bf;
   --color-brandNavActiveText: #ffffff;
   --color-brandNavInactiveText: #d5dae2;
   --color-brandNavHoverText: #ffffff;
@@ -30,32 +30,38 @@
 
   /* Tipografia */
   --color-brandText: #2d3748;
+  --color-brandTextDark: #161626;
+  --color-brandTextLight: #add5e0;
   --color-brandTextMuted: #718096;
 
   /* Estados e Feedback */
   --color-brandSuccess: #38a169;
   --color-brandDanger: #e53e3e;
   --color-brandWarning: #dd6b20;
+
+  /* Menu e Profile */
+  --color-brandMenuDrawer: #256670;
+  --color-brandProfileDrawer: #73c8c6;
 }
+
 
 body {
   @apply select-none;
 }
 
 /* Libera a seleção em campos de entrada, formulários e editores */
-input, 
-textarea, 
-select, 
+input,
+textarea,
+select,
 [contenteditable="true"] {
   user-select: text;
 }
 
 /* Libera a seleção em blocos de código, citações e áreas legíveis */
-code, 
-pre, 
-blockquote, 
+code,
+pre,
+blockquote,
 .selectable-text,
 .prose {
   user-select: text;
 }
-

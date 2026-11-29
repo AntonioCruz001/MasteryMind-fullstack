@@ -9,7 +9,7 @@ const btnClasses = {
     sair: "group inline-flex items-center gap-2 bg-teal-700 hover:bg-teal-800 hover:text-red-200 text-white font-bold py-2 px-4 rounded-lg shadow-sm transition-all text-xs cursor-pointer ",
     default: "",
     gear: "",
-    close: "group p-1 rounded-lg text-zinc-300 hover:text-[#005f5a] transition-colors cursor-pointer",
+    close: "group p-1 rounded-lg text-brandText hover:text-[#005f5a] transition-colors cursor-pointer",
     link:"bg-brandPrimary hover:bg-teal-700 text-white font-bold py-2 px-4 rounded-lg shadow-sm transition-all text-sm cursor-pointer"
 }
 

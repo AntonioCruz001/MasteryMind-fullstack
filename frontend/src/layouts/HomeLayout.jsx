@@ -2,11 +2,10 @@ import { useContext, useEffect, useState } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
 import NavTabs from '../components/ui/NavTabs'
 import AuthContext from '../contexts/AuthContext'
-import Button from '../components/ui/Button'
 import profileDefaultImage from '../assets/profile/profile-default.svg';
 
-import Menu from "../components/ui/Menu";
-import Profile from "../components/ui/Profile";
+import Menu from "../components/layout/Menu";
+import Profile from "../components/layout/Profile";
 
 export default function HomeLayout() {
     const [isMenuModalOpen, setIsMenuModalOpen] = useState(false);
@@ -20,6 +19,16 @@ export default function HomeLayout() {
         navigate('/login');
     };
 
+    const handleOpenMenu = () => {
+        setIsProfileOpen(false);
+        setIsMenuModalOpen(true);
+    }
+
+    const handleOpenProfile = () => {
+        setIsMenuModalOpen(false);
+        setIsProfileOpen(true);
+    }
+
     return (
         <div className="min-h-screen flex flex-col bg-brandBg text-brandText">
             {/* Cabeçalho Responsivo */}
@@ -29,8 +38,12 @@ export default function HomeLayout() {
                 <div className="flex items-center gap-6">
                     <div className="flex items-center gap-3">
                         <button
-                            className="text-white  text-xl px-2 focus:outline-none cursor-pointer p-1 hover:bg-teal-800 rounded-sm"
-                            onClick={() => setIsMenuModalOpen(true)}
+                            className="text-white  text-xl px-2 
+                            focus:outline-none cursor-pointer p-1 
+                            hover:bg-teal-700 rounded-sm
+                            active:bg-teal-700 active:scale-85
+                            transition-all duration-150 touch-manipulation select-none"
+                            onClick={() => handleOpenMenu()}
                             aria-label="Abrir menu"
                         >
                             ☰
@@ -48,19 +61,13 @@ export default function HomeLayout() {
 
                 {/* Bloco Direito: Ações do Utilizador */}
                 <div className="flex items-center gap-2">
-                    {/* <Button
-                        onClick={handleLogout}
-                        title={'Sair'}
-                        btnType={'sair'}
-                        className="bg-teal-700 hover:bg-teal-800 text-xs py-1.5 px-3"
-                    /> */}
 
                     <div className="flex items-center p-1.5 justify-center 
                     w-8 h-8 rounded-full 
                     bg-gray-300 border border-white overflow-hidden
                     hover:cursor-pointer
                     "
-                        onClick={() => setIsProfileOpen(true)}>
+                        onClick={() => handleOpenProfile()}>
 
                         <img
                             src={profileDefaultImage}
@@ -82,8 +89,9 @@ export default function HomeLayout() {
                 <Outlet />
             </main>
 
-            {isMenuModalOpen && (<Menu onClose={setIsMenuModalOpen} onCloseProfile={setIsProfileOpen} />)}
-            {isProfileOpen && (<Profile onClose={setIsProfileOpen} onCloseMenu={setIsMenuModalOpen} onHandleLogout={handleLogout} />)}
+            {/* <Menu isOpen={isMenuModalOpen} onClose={handleClose()} /> */}
+            <Menu isOpen={isMenuModalOpen} onClose={() => setIsMenuModalOpen(false)} />
+            <Profile isOpen={isProfileOpen} onClose={() => setIsProfileOpen(false)} onHandleLogout={handleLogout} />
 
         </div>
 
