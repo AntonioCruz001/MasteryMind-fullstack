@@ -163,10 +163,10 @@ export default function Review() {
                                         className="flex justify-between items-center px-1 cursor-pointer select-none py-1 "
                                     >
                                         {/* Subcontainer Título + card count */}
-                                        <div className="w-full flex flex-row justify-between items-center  hover:opacity-80 transition-opacity mr-4" onClick={() => toggleSubject(group.subjectId)}>
+                                        {/* <div className="w-full max-w-30 flex flex-row justify-between items-center  hover:opacity-80 transition-opacity mr-4" onClick={() => toggleSubject(group.subjectId)}> */}
 
                                             {/* SubContainer exclusivo do título */}
-                                            <div className="flex items-center gap-2">
+                                            <div className="w-full max-w-30 sm:max-w-full flex flex-row  justify-start items-center  hover:opacity-80 transition-opacity mr-4" onClick={() => toggleSubject(group.subjectId)}>
                                                 <span className="text-xs text-brandTextMuted font-bold">
                                                     {/* ▶ */}
                                                     {/* {isExpanded ? '▼' : '►'} */}
@@ -181,19 +181,21 @@ export default function Review() {
                                                     </svg>
 
                                                 </span>
-                                                <h3 className="font-bold text-sm text-brandText hover:text-brandPrimary">
+                                                <h3 className="min-w-0  sm:max-w-full font-bold text-sm text-brandText hover:text-brandPrimary">
                                                     {group.subjectName}
                                                 </h3>
                                             </div>
 
-                                            <span className="text-xs bg-brandPrimary/10 text-brandPrimary px-2 py-0.5 rounded-full font-semibold">
-                                                {group.cards.length} {group.cards.length === 1 ? 'card' : 'cards'}
+                                        {/* </div> */}
+                                        <div className="flex gap-1">
+                                            <span className="min-w-[36px] text-center text-xs bg-brandPrimary/10 text-brandPrimary px-2 py-2 rounded-full font-semibold shrink-0">
+                                                {group.cards.length} {group.cards.length === 1 ? '' : ''}
                                             </span>
-                                        </div>
 
-                                        <Link to={`/home/subjects/${group.subjectId}/flashcards`}>
-                                            <Button btnType="link" className="text-xs w-38" title={"Ir para Assunto >"} />
-                                        </Link>
+                                            <Link to={`/home/subjects/${group.subjectId}/flashcards`} className="shrink-0">
+                                                <Button btnType="link" className="text-xs w-30" title={"Ir para Assunto >"} />
+                                            </Link>
+                                        </div>
                                     </div>
 
                                     {/* Lista de cards pertencentes a este assunto */}

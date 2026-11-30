@@ -3,8 +3,9 @@ import backIcon from '../../assets/navigation/back.svg';
 import { Link } from 'react-router-dom';
 
 const btnClasses = {
-    criar: "criar bg-brandPrimary hover:bg-teal-700 text-white font-bold py-2 px-4 rounded-lg shadow-sm transition-all text-sm  whitespace-nowrap cursor-pointer ",
+    criar: "criar bg-brandPrimary hover:bg-teal-700 text-white font-bold text-[0.7rem] sm:text-sm py-2 px-4 sm:w-auto rounded-lg shadow-sm transition-all  whitespace-nowrap cursor-pointer ",
     excluir: "bg-red-400 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg shadow-sm transition-all text-sm cursor-pointer ",
+    cancelar: "bg-gray-200 hover:bg-gray-300 text-brandText font-bold py-2 px-4 rounded-lg shadow-sm transition-all text-sm cursor-pointer ",
     editar: "bg-stone-400 hover:bg-stone-700 text-black font-bold py-2 px-4 rounded-lg shadow-sm transition-all text-sm cursor-pointer ",
     erro: "bg-red-400 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg shadow-sm transition-all text-sm cursor-pointer ",
     acerto: "bg-green-300 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg shadow-sm transition-all text-sm cursor-pointer ",
@@ -12,15 +13,15 @@ const btnClasses = {
     default: "",
     gear: "",
     close: "group p-1 rounded-lg text-brandText hover:text-[#005f5a] transition-colors cursor-pointer",
-    link: "bg-brandPrimary hover:bg-teal-700 text-white font-bold py-2 px-4 rounded-lg shadow-sm transition-all text-sm cursor-pointer",
-    voltar: 'flex items-center justify-center gap-2 px-8 sm:px-4 py-2.5 bg-brandCard border border-brandBorder shadow-xs rounded-xl text-brandText font-medium text-sm hover:bg-[#d4dddf] active:scale-95 transition-all shrink-0 select-none'
+    link: "bg-brandPrimary hover:bg-teal-700 text-white font-bold py-2 px-2 rounded-lg shadow-sm transition-all text-sm cursor-pointer",
+    voltar: 'flex items-center justify-center gap-2 px-4 sm:px-8 py-2 sm:py-3 bg-brandCard border border-brandBorder shadow-xs rounded-xl text-brandText font-medium text-sm hover:bg-[#d4dddf] active:scale-95 transition-all shrink-0 select-none'
 }
 
 export default function Button({ type, className = "", btnType = "default", title = null, children = null, to, ...props }) {
 
     if (btnType == 'voltar') return (
         <Link to={to} className={`${btnClasses[btnType]}  ${className} `.trim()}>
-            <img className='w-6 h-6 object-contain pointer-events-none' src={backIcon} alt="back" />
+            <img className='w-6 h-6 object-contain pointer-events-none ' src={backIcon} alt="back" />
         </Link>
     )
 

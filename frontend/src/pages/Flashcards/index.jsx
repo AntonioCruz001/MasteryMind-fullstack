@@ -160,19 +160,21 @@ export default function Flashcards() {
     return (<div>
         {/* CABEÇALHO */}
 
-        <div className='flex justify-between items-center mb-4 gap-3 w-full '>
+        <div className='flex justify-between items-center mb-4 gap-3 w-full min-w-0'>
 
             <Button
                 to='/home/subjects'
                 btnType='voltar'
+                className='shrink-0 '
             />
 
-            <h3 className='text-brandText font-bold px-2 w-full text-center'> {loadingSubjects ? "" : (subjectAtual?.name || "Assunto não encontrado")} </h3>
+            <h3 className='text-brandText font-bold px-2 text-center min-w-0 wrap-break-word leading-snug'> {loadingSubjects ? "" : (subjectAtual?.name || "Assunto não encontrado")} </h3>
 
             <Button onClick={() =>
                 setIsModalOpen(true)}
                 title={"+ Novo Flashcard"}
                 btnType={'criar'}
+                className='shrink-0 '
             />
         </div>
 

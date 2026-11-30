@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import Button from '../../components/ui/Button';
 import api from '../../services/api';
-import backIcon from '../../assets/navigation/back.svg';
 
 export default function CardTestList() {
     const { grupoId } = useParams();
@@ -151,7 +150,7 @@ export default function CardTestList() {
             {/* Cartão de Execução */}
             <div
                 onClick={() => setFlipped(!flipped)}
-                className="bg-brandCard min-h-[220px] p-6 rounded-2xl border border-brandBorder shadow-sm flex flex-col items-center justify-center text-center cursor-pointer hover:border-brandPrimary transition-all"
+                className="bg-brandCard min-h-55 p-6 rounded-2xl border border-brandBorder shadow-sm flex flex-col items-center justify-center text-center cursor-pointer hover:border-brandPrimary transition-all"
             >
                 <span className="text-[10px] uppercase tracking-wider text-brandTextMuted mb-2">
                     {flipped ? 'Verso (Resposta)' : 'Frente (Pergunta)'} — (Clique para virar)

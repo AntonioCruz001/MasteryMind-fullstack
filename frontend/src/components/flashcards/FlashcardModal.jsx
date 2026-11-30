@@ -111,27 +111,27 @@ export default function FlashcardModal({ isOpen, onClose, onSubmit, onDelete, on
 
                     <div className="flex justify-end gap-2 pt-2">
                         {initialData && onDelete && (
-                            <button
+                            <Button
                                 type="button"
+                                btnType={"excluir"}
                                 onClick={handleDelete}
-                                className="px-3 py-1.5 text-xs bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
                             >
                                 Excluir
-                            </button>
+                            </Button>
                         )}
-                        <button
+                        <Button
                             type="button"
+                            btnType='cancelar'
                             onClick={onClose}
-                            className="px-3 py-1.5 text-xs bg-gray-200 text-brandText rounded-lg hover:bg-gray-300 transition-colors"
                         >
                             Cancelar
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                             type="submit"
-                            className="px-3 py-1.5 text-xs bg-brandPrimary text-white rounded-lg hover:bg-teal-700 transition-colors"
+                            btnType='criar'
                         >
                             Salvar
-                        </button>
+                        </Button>
                     </div>
                 </form>
             </div>
