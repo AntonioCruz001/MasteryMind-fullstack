@@ -8,7 +8,6 @@ import FlashcardItem from '../../components/flashcards/FlashcardItem';
 import FlashcardModal from '../../components/flashcards/FlashcardModal';
 import Button from '../../components/ui/Button';
 import api from '../../services/api';
-import backIcon from '../../assets/navigation/back.svg';
 
 export const CardContex = createContext([]);
 
@@ -163,16 +162,10 @@ export default function Flashcards() {
 
         <div className='flex justify-between items-center mb-4 gap-3 w-full '>
 
-            <Link
-                to={'/home/subjects'}
-                className='flex items-center justify-center
-              gap-2 px-8 sm:px-4 py-2.5 
-              bg-brandCard border border-brandBorder shadow-xs rounded-xl 
-              text-brandText fontmedium text-sm
-              hover:bg-[#d4dddf] active:scale-95 transition-all shrink-0 select-none
-              '>
-                <img className='w-6 h-6 object-contain pointer-events-none' src={backIcon} alt="back" />
-            </Link>
+            <Button
+                to='/home/subjects'
+                btnType='voltar'
+            />
 
             <h3 className='text-brandText font-bold px-2 w-full text-center'> {loadingSubjects ? "" : (subjectAtual?.name || "Assunto não encontrado")} </h3>
 

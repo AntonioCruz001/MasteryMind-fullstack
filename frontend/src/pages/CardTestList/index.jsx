@@ -134,13 +134,9 @@ export default function CardTestList() {
             {/* Header do Teste */}
             <div className="flex justify-between items-center bg-brandCard p-3 rounded-xl border border-brandBorder text-xs text-brandTextMuted">
                 <div className="w-32 flex justify-start shrink-0">
-                    <button onClick={() => navigate('/home/tests')} className='flex items-center justify-center
-          gap-1.5 px-3 py-1.5 
-          bg-brandCard border border-brandBorder shadow-xs rounded-xl 
-          text-brandText font-medium text-xs sm:text-sm
-          hover:bg-[#d4dddf] active:scale-95 transition-all select-none'>
-                        <img src={backIcon} alt="voltar" className='w-6 h-6 object-contain pointer-events-none' />
-                    </button>
+
+                    <Button to='/home/tests' btnType='voltar' />
+                    
                 </div>
 
                 <div className='flex items-center justify-center flex-1 min-w-0 px-2'>
