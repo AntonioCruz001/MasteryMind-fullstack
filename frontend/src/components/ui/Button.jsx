@@ -3,7 +3,7 @@ import backIcon from '../../assets/navigation/back.svg';
 import { Link } from 'react-router-dom';
 
 const btnClasses = {
-    criar: "criar bg-brandPrimary hover:bg-teal-700 text-white font-bold text-[0.7rem] sm:text-sm py-2 px-4 sm:w-auto rounded-lg shadow-sm transition-all  whitespace-nowrap cursor-pointer ",
+    criar: "criar bg-brandPrimary hover:bg-teal-700 text-white font-bold text-sm py-2 px-4 sm:w-auto rounded-lg shadow-sm transition-all  whitespace-nowrap cursor-pointer ",
     excluir: "bg-red-400 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg shadow-sm transition-all text-sm cursor-pointer ",
     cancelar: "bg-gray-200 hover:bg-gray-300 text-brandText font-bold py-2 px-4 rounded-lg shadow-sm transition-all text-sm cursor-pointer ",
     editar: "bg-stone-400 hover:bg-stone-700 text-black font-bold py-2 px-4 rounded-lg shadow-sm transition-all text-sm cursor-pointer ",

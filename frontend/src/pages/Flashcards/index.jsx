@@ -174,7 +174,7 @@ export default function Flashcards() {
                 setIsModalOpen(true)}
                 title={"+ Novo Flashcard"}
                 btnType={'criar'}
-                className='shrink-0 '
+                className='shrink-0 text-[0.7rem] sm:text-sm'
             />
         </div>
 
