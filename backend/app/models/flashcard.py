@@ -23,6 +23,7 @@ class Flashcard(Base):
     last_result:     Mapped[str | None] =mapped_column(String(20), nullable=True)
 
     status:Mapped[FlashcardStatus] = mapped_column(SQLEnum(FlashcardStatus, native_enum=False), default=FlashcardStatus.NEW, nullable=False)
+    is_hidden: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
 
     subject = relationship("Subject", back_populates="flashcards")
     tags = relationship("Tag", secondary="flashcard_tags", back_populates="flashcards")

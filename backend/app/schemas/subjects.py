@@ -11,5 +11,6 @@ class SubjectCreate(SubjectBase):
 class SubjectRead(SubjectBase):
     id: int
     user_id: int
+    is_hidden: bool
 
     model_config = ConfigDict(from_attributes=True)

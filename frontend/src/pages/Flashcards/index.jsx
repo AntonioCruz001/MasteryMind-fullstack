@@ -120,6 +120,8 @@ export default function Flashcards() {
                 { result: resultado }
             );
             const cardUpdated = response.data;
+            console.log('Card updated - handleReview',cardUpdated);
+            
 
             setFlashcardsArray((prev) =>
                 prev.map((card) => (card.id === cardId ? cardUpdated : card))

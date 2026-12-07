@@ -37,7 +37,6 @@ export default function Review() {
 
     // 1. Filtra os cards baseado na aba ativa (seu código original de filtro)
     const filteredCards = useMemo(() => {
-        // console.log("Card recebido:", flashcards[0]);
         if (!flashcards || !Array.isArray(flashcards) || flashcards.length === 0) return [];
 
         const now = currentTime ? new Date(currentTime) : new Date();

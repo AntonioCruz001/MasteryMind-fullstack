@@ -15,10 +15,11 @@ router = APIRouter(
 @router.get("/",response_model=List[FlashcardRead])
 def read_all_user_flashcard(
     db:Session = Depends(get_db),
-    current_user: models.User = Depends(get_current_user)
+    current_user: models.User = Depends(get_current_user),
+    include_hidden: bool = False
 ):
     """
     Retorna TODOS os flashcards pertencentes ao usuário logado,
     independente da matéria (Subject). Usado pelo HomeLayout no Frontend.
     """
-    return crud.get_all_flashcards_by_user(db = db, user_id = current_user.id)
+    return crud.get_all_flashcards_by_user(db = db, user_id = current_user.id, include_hidden = include_hidden)

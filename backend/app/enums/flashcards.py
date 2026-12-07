@@ -18,4 +18,5 @@ class FlashcardStatus(str, Enum):
     REVIEW_3 = "REVIEW_3"
     MASTERED = "MASTERED"
     SUSPENDED = "SUSPENDED"
-    HIDDEN = "HIDDEN"
+    # HIDDEN = "HIDDEN"
+    # usar is_hidden no models

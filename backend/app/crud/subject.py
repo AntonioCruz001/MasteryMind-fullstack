@@ -14,8 +14,12 @@ def create_subject(db:Session, subject: SubjectCreate, user_id: int) -> Subject:
     db.refresh(db_subject)
     return db_subject
 
-def get_subjects(db: Session, user_id: int, skip: int = 0, limit: int = 100) -> List[Subject]:
-    return db.query(Subject).filter(Subject.user_id == user_id).offset(skip).limit(limit).all()
+def get_subjects(db: Session, user_id: int, skip: int = 0, limit: int = 100, include_hidden: bool = False) -> List[Subject]:
+    query = db.query(Subject).filter(Subject.user_id == user_id)
+
+    if not include_hidden:
+        query = query.filter(Subject.is_hidden.is_(False)) 
+    return query.offset(skip).limit(limit).all()
 
 def update_subject(db: Session, subject_id: int, user_id: int, subject_in: SubjectCreate)-> Subject | None:
     db_subject = db.query(Subject).filter(Subject.id == subject_id, Subject.user_id == user_id).first() 
@@ -34,3 +38,18 @@ def delete_subject(db: Session, subject_id: int, user_id: int) -> bool:
         db.commit()
         return True
     return False
+
+
+def hide_toggle_subject(db: Session, subject_id: int, user_id: int) -> Subject | None:
+    db_subject = (
+        db.query(Subject)
+        .filter(Subject.id == subject_id, Subject.user_id == user_id)
+        .first()
+    )
+    if not db_subject:
+        return None
+
+    db_subject.is_hidden = not bool(db_subject.is_hidden)
+    db.commit()
+    db.refresh(db_subject)
+    return db_subject

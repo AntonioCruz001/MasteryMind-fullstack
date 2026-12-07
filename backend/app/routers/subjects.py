@@ -27,9 +27,10 @@ def read_subjects(
     skip: int = 0,
     limit: int = 100,
     db: Session = Depends(get_db),
+    include_hidden: bool = False,
     current_user: models.User = Depends(get_current_user)
 ):
-    return crud.get_subjects(db=db, skip=skip, limit=limit, user_id=current_user.id)
+    return crud.get_subjects(db=db, skip=skip, limit=limit, user_id=current_user.id, include_hidden=include_hidden)
 
 
 @router.get("/{subject_id}", response_model=SubjectRead)
@@ -61,3 +62,15 @@ def delete_subject(subject_id: int, db: Session = Depends(get_db),current_User: 
     if not success:
         raise HTTPException(status_code=404, detail="Assunto não encontrado.")
     return None
+
+@router.put("/{subject_id}/hide", response_model=SubjectRead)
+def hide_toggle_subject_route(
+    subject_id: int,
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user)
+) :
+    updated_subject = crud.hide_toggle_subject(db=db, subject_id=subject_id, user_id=current_user.id)
+
+    if not updated_subject:
+        raise HTTPException(status_code=404, detail="Assunto não encontrado.")
+    return updated_subject

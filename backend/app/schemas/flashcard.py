@@ -17,6 +17,12 @@ class FlashcardUpdate(FlashcardBase):
     back: Optional[str] = None
     tags: Optional[List[str]] = None
 
+class SubjectOut(BaseModel):
+    id: int
+    name: str
+
+    model_config = ConfigDict(from_attributes=True)
+
 class FlashcardRead(FlashcardBase):
     id:int
     subject_id: int
@@ -25,9 +31,11 @@ class FlashcardRead(FlashcardBase):
     next_review_date: Optional[datetime] = None
     last_reviewed_at: Optional[datetime] = None
     last_result: Optional[str] = None
+    is_hidden: bool 
     subject: Optional[SubjectOut] = None
 
     model_config = ConfigDict(from_attributes=True)
+
 
 class FlashcardReview(BaseModel):
     result: Literal["acerto", "erro"]
@@ -41,10 +49,14 @@ class FlashcardReset(BaseModel):
     last_result: Optional[str] = None
     last_reviewed_at: Optional[datetime] = None
 
-class SubjectOut(BaseModel):
-    id: int
-    name: str
 
+
+class FlashcardHide(FlashcardBase):
+    id: int
+    subject_id: int
+    is_hidden: bool
+
+    model_config = ConfigDict(from_attributes=True)
 
 
 # class FlashcardOut(BaseModel):

@@ -18,17 +18,49 @@ def create_flashcard(db: Session, flashcard: FlashcardCreate , subject_id: int) 
     db.refresh(db_flashcard)
     return db_flashcard
 
-def get_flashcards_by_subjects(db: Session, subject_id: int,skip: int = 0, limit: int = 100) -> List[Flashcard]:
-    return db.query(Flashcard).filter(Flashcard.subject_id == subject_id).offset(skip).limit(limit).all()
+def get_flashcards_by_subjects(
+    db: Session,
+    subject_id: int,
+    skip: int = 0,
+    limit: int = 100, 
+    include_hidden: bool = False,
+    only_hidden: bool = False
+) -> List[Flashcard]:
+    query = (
+        db.query(Flashcard)
+        .join(models.Subject, Flashcard.subject_id == models.Subject.id)
+        .filter(Flashcard.subject_id == subject_id)
+    )
 
-def get_all_flashcards_by_user(db: Session, user_id: int) -> list[models.Flashcard]:
-    return (
+    if not include_hidden:
+        query = query.filter(
+            Flashcard.is_hidden.is_(False),
+            models.Subject.is_hidden.is_(False),
+        )
+
+    return query.offset(skip).limit(limit).all()
+
+
+def get_all_flashcards_by_user(
+    db: Session,
+    user_id: int,
+    include_hidden: bool = False,
+) -> list[models.Flashcard]:
+    query = (
         db.query(models.Flashcard)
         .join(models.Subject, models.Flashcard.subject_id == models.Subject.id)
         .filter(models.Subject.user_id == user_id)
         .options(joinedload(models.Flashcard.subject))
-        .all()
     )
+
+    if not include_hidden:
+        query = query.filter(
+            models.Flashcard.is_hidden.is_(False),
+            models.Subject.is_hidden.is_(False),
+        )
+
+    return query.all()
+
 
 def delete_flashcard(db: Session, flashcard_id: int) -> bool:
     db_flashcard = db.query(Flashcard).filter(Flashcard.id == flashcard_id).first()
@@ -37,6 +69,18 @@ def delete_flashcard(db: Session, flashcard_id: int) -> bool:
         db.commit()
         return True
     return False
+
+def hide_toggle_flashcard(db:Session, flashcard_id: int, subject_id: int) -> Flashcard | None:
+    # Busquei o FC no BD e filtrei pelo Id e subject_id
+    db_flashcard = db.query(Flashcard).filter(Flashcard.id == flashcard_id, Flashcard.subject_id == subject_id).first()
+
+    if not db_flashcard:
+            return None
+
+    db_flashcard.is_hidden = not bool(db_flashcard.is_hidden)
+    db.commit()
+    db.refresh(db_flashcard)
+    return db_flashcard
 
 def review_flashcard(db: Session, flashcard_id: int, result: str) -> Flashcard:
     db_flashcard = db.query(Flashcard).filter(Flashcard.id == flashcard_id).first()
