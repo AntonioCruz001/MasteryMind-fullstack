@@ -1,5 +1,7 @@
 import { createPortal } from "react-dom";
 import Button from "../ui/Button";
+import { NavLink } from "react-router-dom";
+import MenuNavLink from "./MenuNavLink";
 
 export default function Menu({ isOpen, onClose }) {
 
@@ -27,12 +29,16 @@ export default function Menu({ isOpen, onClose }) {
 
                 <div className="w-full ">
                     <ul className=" mt-8 ml-6 flex flex-col gap-3 text-brandTextLight  justify-center items-start">
-                        <li className="w-full hover:bg-brandNavHoverBg/50 hover:rounded-sm px-1">Estatísticas</li>
-                        <li className="w-full hover:bg-brandNavHoverBg/50 hover:rounded-sm px-1">Calendário</li>
-                        <li className="w-full hover:bg-brandNavHoverBg/50 hover:rounded-sm px-1">Metas</li>
-                        <li className="w-full hover:bg-brandNavHoverBg/50 hover:rounded-sm px-1">Pontos Fracos</li>
-                        <li className="w-full hover:bg-brandNavHoverBg/50 hover:rounded-sm px-1">Histórico</li>
-                        <li className="w-full hover:bg-brandNavHoverBg/50 hover:rounded-sm px-1">Testes</li>
+                        
+                        <MenuNavLink to="/home/statistics" onClose={onClose}>Estatísticas</MenuNavLink>
+                        <MenuNavLink to="/" onClose={onClose}>Calendário</MenuNavLink>
+                        <MenuNavLink to="/" onClose={onClose}>Metas</MenuNavLink>
+                        <MenuNavLink to="/" onClose={onClose}>Pontos Fracos</MenuNavLink>
+                        <MenuNavLink to="/" onClose={onClose}>Histórico</MenuNavLink>
+                        <MenuNavLink to="/home/tests" onClose={onClose}>Testes</MenuNavLink>
+
+                        <MenuNavLink to="/home/hidden" onClose={onClose} > Ocultados </MenuNavLink>
+
                     </ul>
                 </div>
 

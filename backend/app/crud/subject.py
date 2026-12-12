@@ -40,7 +40,13 @@ def delete_subject(db: Session, subject_id: int, user_id: int) -> bool:
     return False
 
 
-def hide_toggle_subject(db: Session, subject_id: int, user_id: int) -> Subject | None:
+
+def set_subject_hidden(
+    db: Session,
+    subject_id: int,
+    user_id: int,
+    is_hidden: bool | None = None,
+) -> Subject | None:
     db_subject = (
         db.query(Subject)
         .filter(Subject.id == subject_id, Subject.user_id == user_id)
@@ -49,7 +55,13 @@ def hide_toggle_subject(db: Session, subject_id: int, user_id: int) -> Subject |
     if not db_subject:
         return None
 
-    db_subject.is_hidden = not bool(db_subject.is_hidden)
-    db.commit()
-    db.refresh(db_subject)
+    target_hidden = (
+        not bool(db_subject.is_hidden) if is_hidden is None else bool(is_hidden)
+    )
+
+    if db_subject.is_hidden != target_hidden:
+        db_subject.is_hidden = target_hidden
+        db.commit()
+        db.refresh(db_subject)
+
     return db_subject

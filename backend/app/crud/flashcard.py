@@ -70,16 +70,36 @@ def delete_flashcard(db: Session, flashcard_id: int) -> bool:
         return True
     return False
 
-def hide_toggle_flashcard(db:Session, flashcard_id: int, subject_id: int) -> Flashcard | None:
-    # Busquei o FC no BD e filtrei pelo Id e subject_id
-    db_flashcard = db.query(Flashcard).filter(Flashcard.id == flashcard_id, Flashcard.subject_id == subject_id).first()
 
+def set_flashcard_hidden(
+    db: Session,
+    flashcard_id: int,
+    subject_id: int,
+    user_id: int,
+    is_hidden: bool | None = None,
+) -> Flashcard | None:
+    db_flashcard = (
+        db.query(Flashcard)
+        .join(models.Subject, Flashcard.subject_id == models.Subject.id)
+        .filter(
+            Flashcard.id == flashcard_id,
+            Flashcard.subject_id == subject_id,
+            models.Subject.user_id == user_id,
+        )
+        .first()
+    )
     if not db_flashcard:
-            return None
+        return None
 
-    db_flashcard.is_hidden = not bool(db_flashcard.is_hidden)
-    db.commit()
-    db.refresh(db_flashcard)
+    target_hidden = (
+        not bool(db_flashcard.is_hidden) if is_hidden is None else bool(is_hidden)
+    )
+
+    if db_flashcard.is_hidden != target_hidden:
+        db_flashcard.is_hidden = target_hidden
+        db.commit()
+        db.refresh(db_flashcard)
+
     return db_flashcard
 
 def review_flashcard(db: Session, flashcard_id: int, result: str) -> Flashcard:

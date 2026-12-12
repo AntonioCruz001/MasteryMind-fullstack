@@ -178,6 +178,8 @@ export default function Flashcards() {
                 btnType={'criar'}
                 className='shrink-0 text-[0.7rem] sm:text-sm'
             />
+
+            
         </div>
 
         {/* ARRAY DE FLASHCARDS */}

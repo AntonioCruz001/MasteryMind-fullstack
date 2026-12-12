@@ -51,7 +51,11 @@ class FlashcardReset(BaseModel):
 
 
 
-class FlashcardHide(FlashcardBase):
+class FlashcardHideUpdate(BaseModel):
+    is_hidden: Optional[bool] = None
+
+
+class FlashcardHide(BaseModel):
     id: int
     subject_id: int
     is_hidden: bool

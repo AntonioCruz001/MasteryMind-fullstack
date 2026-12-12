@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from app import crud, models
 from app.database import get_db
 from app.core.deps import get_current_user
-from app.schemas.subjects import SubjectCreate, SubjectRead
+from app.schemas.subjects import SubjectCreate, SubjectRead, SubjectHide
 # from app.crud.subject import create_subject, get_subjects
 
 router = APIRouter(
@@ -66,11 +66,17 @@ def delete_subject(subject_id: int, db: Session = Depends(get_db),current_User: 
 @router.put("/{subject_id}/hide", response_model=SubjectRead)
 def hide_toggle_subject_route(
     subject_id: int,
+    payload: SubjectHide | None = None,
     db: Session = Depends(get_db),
-    current_user: models.User = Depends(get_current_user)
-) :
-    updated_subject = crud.hide_toggle_subject(db=db, subject_id=subject_id, user_id=current_user.id)
-
+    current_user: models.User = Depends(get_current_user),
+):
+    desired_hidden = payload.is_hidden if payload is not None else None
+    updated_subject = crud.set_subject_hidden(
+        db=db,
+        subject_id=subject_id,
+        user_id=current_user.id,
+        is_hidden=desired_hidden,
+    )
     if not updated_subject:
         raise HTTPException(status_code=404, detail="Assunto não encontrado.")
     return updated_subject

@@ -14,3 +14,6 @@ class SubjectRead(SubjectBase):
     is_hidden: bool
 
     model_config = ConfigDict(from_attributes=True)
+
+class SubjectHide(BaseModel):
+    is_hidden: bool | None = None

@@ -15,6 +15,8 @@ import Statistics from '../pages/Statistics';
 import Tests from '../pages/Tests';
 import CardTestList from '../pages/CardTestList';
 
+import Hidden from '../pages/Hidden';
+
 import { ProtectedRoute } from './ProtectedRoute';
 
 import DevFlashcardHarness from '../components/flashcards/DevFlashcardHarness';
@@ -42,6 +44,7 @@ export default function AppRoutes() {
                 <Route path='/home/statistics' element={<Statistics />} />
                 <Route path='/home/tests' element={<Tests />} />
                 <Route path='/home/CardTest/:grupoId/CardTestList' element={<CardTestList />} />
+                <Route path='/home/hidden' element={<Hidden/>} />
             </Route>
 
             {/* Fallback de rota */}
