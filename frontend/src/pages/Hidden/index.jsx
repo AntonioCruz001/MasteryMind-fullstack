@@ -92,7 +92,7 @@ export default function Hidden() {
                 </Surface>
             </Section>
 
-            <Section title={"Flashcards Ocultados"} count={hiddenCards.length}>
+            <Section title={"Flashcards Ocultos"} count={hiddenCards.length}>
                 <Surface className="flex flex-col gap-3">
                     {hiddenCards.map((card) => (
                         <HiddenItems key={card.id} itemType='card' item={card} onUnhide={handleUnhide}>
