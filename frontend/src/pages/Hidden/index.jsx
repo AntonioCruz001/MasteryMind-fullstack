@@ -1,15 +1,11 @@
 import Container from '../../components/layout/Container.jsx';
 import Surface from '../../components/layout/Surface';
 import Section from '../../components/layout/Section';
-import HiddenItems from '../../components/hidden/HiddenItems.jsx'
-import { useState, useEffect } from 'react';
-import axios from 'axios';
+import HiddenItems from '../../components/hidden/HiddenItems.jsx';
 import api from '../../services/api.jsx';
 import { useHiddenItems } from '../../hooks/useHiddenItems.js';
 
-
 export default function Hidden() {
-
     const {
         hiddenSubjects,
         setHiddenSubjects,
@@ -21,41 +17,54 @@ export default function Hidden() {
         refetch,
     } = useHiddenItems();
 
-
     const handleUnhide = async (item, itemType) => {
+        if (!item?.id) return;
 
-        if (!item) return;
+        setErrorMessage(false);
 
         if (itemType === 'subject') {
-
-            const previousSubjects = hiddenSubjects;
-            setErrorMessage(false)
-            setHiddenSubjects(hiddenSubjects.filter((s) => s.id != item.id))
+            let previousSubjects = [];
+            setHiddenSubjects((prev) => {
+                previousSubjects = prev;
+                return prev.filter((s) => s.id !== item.id);
+            });
 
             try {
-                const response = await api.put(`/subjects/${item.id}/hide`, { is_hidden: false })
+                await api.put(`/subjects/${item.id}/hide`, { is_hidden: false });
+                await refetch();
             } catch (err) {
-                console.error('Erro ao salvar o Assunto:', err);
-                setHiddenSubjects(previousSubjects)
-                setErrorMessage(true)
+                console.error('Erro ao reexibir o Assunto:', err);
+                setHiddenSubjects(previousSubjects);
+                setErrorMessage(true);
             }
+            return;
         }
 
         if (itemType === 'card') {
+            const subjectId = item.subject_id ?? item.subjectId;
+            if (!subjectId) {
+                console.error('Card sem subject_id para reexibir:', item);
+                setErrorMessage(true);
+                return;
+            }
 
-            const previousCards = hiddenCards;
-            setErrorMessage(false)
-            setHiddenCards(hiddenCards.filter((c) => c.id != item.id))
+            let previousCards = [];
+            setHiddenCards((prev) => {
+                previousCards = prev;
+                return prev.filter((c) => c.id !== item.id);
+            });
 
             try {
-                const response = await api.put(`/subjects/${item.subject_id}/flashcards/${item.id}/hide`, { is_hidden: false })
+                await api.put(`/subjects/${subjectId}/flashcards/${item.id}/hide`, {
+                    is_hidden: false,
+                });
             } catch (err) {
-                console.error('Erro ao salvar o Card:', err);
-                setHiddenCards(previousCards)
-                setErrorMessage(true)
+                console.error('Erro ao reexibir o Card:', err);
+                setHiddenCards(previousCards);
+                setErrorMessage(true);
             }
         }
-    }
+    };
 
     if (loading) {
         return (
@@ -69,7 +78,6 @@ export default function Hidden() {
 
     return (
         <Container className="py-6 flex flex-col gap-4">
-
             {errorMessage && (
                 <Surface className="border border-red-200 bg-red-50 text-red-700 text-sm flex items-center justify-between gap-4">
                     <span>Erro ao salvar dados, Atualizar a página?</span>
@@ -83,23 +91,39 @@ export default function Hidden() {
                 </Surface>
             )}
 
-            <Section title={"Assuntos Ocultos"} count={hiddenSubjects.length}>
+            <Section title="Assuntos Ocultos" count={hiddenSubjects.length}>
                 <Surface className="flex flex-col gap-3">
-                    {hiddenSubjects.map((sub) => (
-                        <HiddenItems key={sub.id} itemType='subject' item={sub} onUnhide={handleUnhide}>
-                        </HiddenItems>
-                    ))}
+                    {hiddenSubjects.length === 0 ? (
+                        <p className="text-sm text-brandTextMuted">Nenhum assunto oculto.</p>
+                    ) : (
+                        hiddenSubjects.map((sub) => (
+                            <HiddenItems
+                                key={sub.id}
+                                itemType="subject"
+                                item={sub}
+                                onUnhide={handleUnhide}
+                            />
+                        ))
+                    )}
                 </Surface>
             </Section>
 
-            <Section title={"Flashcards Ocultos"} count={hiddenCards.length}>
+            <Section title="Flashcards Ocultos" count={hiddenCards.length}>
                 <Surface className="flex flex-col gap-3">
-                    {hiddenCards.map((card) => (
-                        <HiddenItems key={card.id} itemType='card' item={card} onUnhide={handleUnhide}>
-                        </HiddenItems>
-                    ))}
+                    {hiddenCards.length === 0 ? (
+                        <p className="text-sm text-brandTextMuted">Nenhum flashcard oculto.</p>
+                    ) : (
+                        hiddenCards.map((card) => (
+                            <HiddenItems
+                                key={card.id}
+                                itemType="card"
+                                item={card}
+                                onUnhide={handleUnhide}
+                            />
+                        ))
+                    )}
                 </Surface>
             </Section>
         </Container>
-    )
+    );
 }

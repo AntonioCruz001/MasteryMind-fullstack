@@ -62,11 +62,11 @@ export default function FlashcardContent({ fliped, handleClick, cardItem, feedba
                     )}
 
                     {!fliped ? (
-                        <div className="text-center whitespace-pre-wrap">
+                        <div className="w-full min-w-0 text-center whitespace-pre-wrap break-words">
                             {card.front}
                         </div>
                     ) : (
-                        <div className="text-center whitespace-pre-wrap">
+                        <div className="w-full min-w-0 text-center whitespace-pre-wrap break-words">
                             {card.back}
                         </div>
                     )}

@@ -126,13 +126,9 @@ export default function Flashcards() {
         }
     };
 
-    const handleHideCard = async (cardOrId) => {
-        const cardObj = typeof cardOrId === 'object' && cardOrId !== null
-            ? cardOrId
-            : flashcardsArray.find((c) => c.id === cardOrId) || editingCard;
-
-        const targetCardId = cardObj?.id ?? cardOrId;
-        const targetSubjectId = cardObj?.subject_id ?? subjectId;
+    const handleHideCard = async (card) => {
+        const targetCardId = card?.id;
+        const targetSubjectId = card?.subject_id ?? subjectId;
 
         if (!targetCardId || !targetSubjectId) return;
 
@@ -147,12 +143,13 @@ export default function Flashcards() {
             console.log('Erro ao ocultar card:', err);
             setErrorMessage(true);
         }
-    };
+    }
+
 
     const handleHiddenModalFinished = (cardId) => {
         setFlashcardsArray((prev) => prev.filter((c) => c.id !== cardId));
         setEditingCard(null);
-        setMovedNotice({ id: cardId, text: `Movido para 'Ocultados'` });
+        // setMovedNotice({ id: cardId, text: `Movido para 'Ocultados'` });
     };
 
     const ctx = {
@@ -162,7 +159,7 @@ export default function Flashcards() {
         setReset_card: setReset_card,
         reviewCard: handleReview,
         setCardFeedbackActive: markCardFeedback,
-        movedNotice,
+        // movedNotice,
     };
 
     return (
@@ -196,18 +193,6 @@ export default function Flashcards() {
                 </div>
             )}
 
-            {movedNotice && (
-                <div className="mb-3 px-3 py-2 rounded-lg bg-stone-100 border border-stone-200 text-brandText text-sm flex items-center justify-between">
-                    <span>{movedNotice.text}</span>
-                    <button
-                        type="button"
-                        onClick={() => setMovedNotice(null)}
-                        className="text-xs text-stone-500 hover:text-brandText cursor-pointer"
-                    >
-                        Fechar
-                    </button>
-                </div>
-            )}
 
             {/* ARRAY DE FLASHCARDS */}
             <CardContex.Provider value={ctx}>

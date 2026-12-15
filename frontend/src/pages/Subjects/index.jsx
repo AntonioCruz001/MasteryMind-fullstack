@@ -11,12 +11,12 @@ export default function Subjects() {
     const [isModalOpen, setIsModalOpen] = useState(false)
     const [editingSubject, setEditingSubject] = useState(null);
 
-    const [error, setError] = useState('')
+    const [errorMessage, setErrorMessage] = useState(false);
 
     const navigate = useNavigate();
 
     const handleSaveSubject = async (subjectData) => {
-        setError('');
+        setErrorMessage('');
         try {
             if (editingSubject) {
                 const response = await api.put(`/subjects/${editingSubject.id}`, subjectData);
@@ -29,7 +29,7 @@ export default function Subjects() {
             setIsModalOpen(false);
             setEditingSubject(null);
         } catch (error) {
-            setError(err.response?.data?.detail || 'Erro ao salvar categoria.');
+            setErrorMessage(err.response?.data?.detail || 'Erro ao salvar categoria.');
         }
     }
 
@@ -43,6 +43,25 @@ export default function Subjects() {
             console.error('Erro ao excluir assunto:', err);
         }
     }
+
+    const handleHideSubject = async (subject) => {
+
+        if (!subject?.id) return;
+        setErrorMessage(false);
+
+        try {
+            await api.put(`/subjects/${subject?.id}/hide`, { is_hidden: true })
+        } catch (err) {
+            console.log('Erro ao ocultar assunto:', err);
+            setErrorMessage(true);
+        }
+    }
+
+    const handleHiddenModalFinished = (subjectID) => {
+        setSubjects((prev) => prev.filter((s) => s.id !== subjectID));
+        setEditingSubject(null);
+        // setMovedNotice({ id: cardId, text: `Movido para 'Ocultados'` });
+    };
 
     const baseInput = "w-full border rounded-lg border-gray-300 p-2.5 text-sm bg-gray-50 text-gray-800 focus:outline-none focus:ring-2 focus:ring-brandPrimary/20 focus:border-brandPrimary transition-all"
 
@@ -60,9 +79,9 @@ export default function Subjects() {
                 />
             </div>
 
-            {error && (
+            {errorMessage && (
                 <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-600 text-sm font-medium">
-                    {error}
+                    {errorMessage}
                 </div>
             )}
 
@@ -108,6 +127,8 @@ export default function Subjects() {
                 initialData={editingSubject}
                 onSubmit={handleSaveSubject}
                 onDelete={handleDeleteSubject}
+                onHide={handleHideSubject}
+                onHiddenSuccess={handleHiddenModalFinished}
                 onClose={() => { setIsModalOpen(false); setEditingSubject(null); }}
             />
 
