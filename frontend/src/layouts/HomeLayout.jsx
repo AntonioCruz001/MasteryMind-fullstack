@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
+import Container from "../components/layout/Container";
 import NavTabs from '../components/ui/NavTabs'
 import AuthContext from '../contexts/AuthContext'
 import profileDefaultImage from '../assets/profile/profile-default.svg';
@@ -85,9 +86,9 @@ export default function HomeLayout() {
             </div>
 
             {/* Conteúdo Principal*/}
-            <main className="flex-1 w-full max-w-md mx-auto p-4 pb-20">
+            <Container as="main" size="sm" className="flex-1 p-4 pb-20">
                 <Outlet />
-            </main>
+            </Container>
 
             {/* <Menu isOpen={isMenuModalOpen} onClose={handleClose()} /> */}
             <Menu isOpen={isMenuModalOpen} onClose={() => setIsMenuModalOpen(false)} />

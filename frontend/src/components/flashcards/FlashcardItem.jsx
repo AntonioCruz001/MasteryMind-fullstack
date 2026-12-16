@@ -60,7 +60,7 @@ export default function FlashcardItem({ cardItem }) {
     }
 
     return (
-        <div className="rounded-2xl bg-stone-100 shadow-sm flex flex-col gap-4 p-4">
+        <article data-testId className="rounded-2xl bg-stone-100 shadow-sm flex flex-col gap-4 p-4">
             <div className="flex flex-row px-4">
                 <ReviewControls cardItem={cardItem} />
                 <Button
@@ -97,6 +97,6 @@ export default function FlashcardItem({ cardItem }) {
                     <div className="h-5" />
                 )}
             </div>
-        </div>
+        </article>
     );
 }

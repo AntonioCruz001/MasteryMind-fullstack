@@ -32,7 +32,7 @@ export default function FlashcardContent({ fliped, handleClick, cardItem, feedba
     };
 
     return (
-        <div
+        <div data-testId
             onClick={available && !feedback ? handleClick : null}
             {...props}
             className={`min-h-25 px-4 flex flex-col items-center
