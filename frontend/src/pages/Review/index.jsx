@@ -201,7 +201,7 @@ export default function Review() {
                                             {group.cards.map((card) => (
                                                 <div key={card.id} className="p-3 bg-gray-50 border border-brandBorder rounded-lg shadow-2xs">
                                                     {/* Conteúdo do flashcard */}
-                                                    <p className="font-semibold text-brandText text-sm">{card.front}</p>
+                                                    <p className="font-semibold text-brandText text-sm line-clamp-2">{card.front}</p>
                                                 </div>
                                             ))}
                                         </div>
