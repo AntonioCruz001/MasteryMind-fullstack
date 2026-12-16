@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useSubjects } from '../../hooks/useSubjects';
 import api from '../../services/api';
-import Button from '../../components/ui/Button';
 import SubjectModal from '../../components/subjects/SubjectModal';
 import SubjectsList from '../../components/subjects/SubjectsList';
 import SubjectHeader from '../../components/subjects/SubjectsHeader';

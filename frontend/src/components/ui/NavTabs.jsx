@@ -68,14 +68,15 @@ export default function NavTabs({ desktopMode = false }) {
             <div className="flex flex-row gap-3 mx-3 justify-around py-2 border-t border-brandNavBg items-center">
                 <ContentLink link="/home/subjects">Assuntos</ContentLink>
                 <ContentLink link="/home/review">Revisão</ContentLink>
+                <ContentLink link="/home/tests">Testes</ContentLink>
 
                 {/* Botão Gatilho "Mais" */}
-                <button
+                {/* <button
                     onClick={() => setIsOpen(!isOpen)}
                     className="flex-1 px-5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer text-center bg-brandNavBg text-brandNavInactiveText hover:bg-brandNavHoverBg hover:text-brandNavActiveText flex items-center justify-center gap-1 select-none"
                 >
                     Mais <span>{isOpen ? '▲' : '▼'}</span>
-                </button>
+                </button> */}
             </div>
         </nav>
     );
