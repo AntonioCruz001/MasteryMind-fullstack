@@ -2,9 +2,12 @@ import { useState, useRef, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import ContentLink from "./ContentLink";
 
+
+
 export default function NavTabs({ desktopMode = false }) {
     const [isOpen, setIsOpen] = useState(false);
     const menuRef = useRef(null);
+
 
     // Fecha o menu flutuante ao clicar fora dele
     useEffect(() => {
@@ -70,13 +73,6 @@ export default function NavTabs({ desktopMode = false }) {
                 <ContentLink link="/home/review">Revisão</ContentLink>
                 <ContentLink link="/home/tests">Testes</ContentLink>
 
-                {/* Botão Gatilho "Mais" */}
-                {/* <button
-                    onClick={() => setIsOpen(!isOpen)}
-                    className="flex-1 px-5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer text-center bg-brandNavBg text-brandNavInactiveText hover:bg-brandNavHoverBg hover:text-brandNavActiveText flex items-center justify-center gap-1 select-none"
-                >
-                    Mais <span>{isOpen ? '▲' : '▼'}</span>
-                </button> */}
             </div>
         </nav>
     );

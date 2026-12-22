@@ -14,3 +14,5 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
     subjects = relationship("Subject", back_populates="user", cascade="all, delete-orphan")
+
+    categories = relationship("Category", back_populates="user", cascade="all, delete-orphan")

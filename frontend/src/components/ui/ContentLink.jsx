@@ -12,7 +12,7 @@ export default function ContentLink({ classname = "", link, children, desktopMod
             className={({ isActive }) => `
                   flex-1 px-5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer text-center 
                 ${isActive 
-                    ? 'bg-brandNavActiveBg text-brandNavActiveText  font-bold shadow-sm' 
+                    ? 'bg-brandNavActiveBg  text-brandNavActiveText  font-bold shadow-sm' 
                     : 'bg-brandNavBg text-brandNavInactiveText hover:bg-brandNavHoverBg hover:text-brandNavActiveText'
                 }
                 

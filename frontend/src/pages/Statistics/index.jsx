@@ -67,45 +67,6 @@ export default function Statistics() {
         <>
           <StatisticsHeader totalCards={safeFlashcards.length} />
 
-          {/* Filtro rápido: Todos os blocos, só Geral ou um assunto */}
-          {/* <nav
-            aria-label="Filtro de estatísticas por assunto"
-            className="flex flex-row gap-1.5 overflow-x-auto pb-1 w-full"
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedScope('ALL')}
-              className={`${baseTabStyle} ${selectedScope === 'ALL' ? activeStyle : inactiveStyle}`}
-            >
-              Todos ({safeSubjects.length + 1})
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setSelectedScope('GERAL')}
-              className={`${baseTabStyle} ${selectedScope === 'GERAL' ? activeStyle : inactiveStyle}`}
-            >
-              Geral ({safeFlashcards.length})
-            </button>
-
-            {safeSubjects.map((sub) => {
-              const idStr = String(sub.id);
-              const count = (cardsBySubjectId.get(idStr) || []).length;
-              const isActive = selectedScope === idStr;
-
-              return (
-                <button
-                  key={sub.id}
-                  type="button"
-                  onClick={() => setSelectedScope(idStr)}
-                  className={`${baseTabStyle} ${isActive ? activeStyle : inactiveStyle}`}
-                >
-                  {sub.name} ({count})
-                </button>
-              );
-            })}
-          </nav> */}
-
           {/* Blocos horizontais: Geral + cada Assunto */}
           <div className="flex flex-col gap-4">
             {blocksToRender.map((block) => (

@@ -13,6 +13,16 @@ class Subject(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
     is_hidden: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
 
+    # category_id: Mapped[int] = mapped_column(ForeignKey("categories.id"), nullable=False)
+
     user = relationship("User", back_populates="subjects")
     flashcards = relationship("Flashcard", back_populates="subject", cascade="all, delete-orphan")
+
+    category_id: Mapped[int | None] = mapped_column(
+        ForeignKey("categories.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+
+    category = relationship("Category", back_populates="subjects")
     

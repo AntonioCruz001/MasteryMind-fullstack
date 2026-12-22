@@ -5,6 +5,9 @@ import NavTabs from '../components/ui/NavTabs'
 import AuthContext from '../contexts/AuthContext'
 import profileDefaultImage from '../assets/profile/profile-default.svg';
 
+
+
+
 import Menu from "../components/layout/Menu";
 import Profile from "../components/layout/Profile";
 
@@ -90,7 +93,7 @@ export default function HomeLayout() {
                 <Outlet />
             </Container>
 
-            {/* <Menu isOpen={isMenuModalOpen} onClose={handleClose()} /> */}
+
             <Menu isOpen={isMenuModalOpen} onClose={() => setIsMenuModalOpen(false)} />
             <Profile isOpen={isProfileOpen} onClose={() => setIsProfileOpen(false)} onHandleLogout={handleLogout} />
 

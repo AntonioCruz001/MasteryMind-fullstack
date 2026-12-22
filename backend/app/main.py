@@ -6,6 +6,7 @@ from app.database import engine, Base
 from app.routers import subjects,users, auth, flashcards, global_flashcards
 from app import models
 from app.routers import subjects, users, auth, flashcards, global_flashcards, test_group, test_result
+from app.routers import categories
 
 __all__ = ["auth_router", "users_router", "subjects_router"]
   
@@ -34,8 +35,10 @@ app.add_middleware(
     allow_headers=["*"],         # 4. Permite todos os cabeçalhos HTTP
 )
 
+
 app.include_router(auth.router)
 app.include_router(users.router)
+app.include_router(categories.router)
 app.include_router(subjects.router)
 app.include_router(flashcards.router)
 app.include_router(global_flashcards.router)

@@ -1,32 +1,59 @@
-from sqlalchemy.orm import Session
-from app.models.subject import Subject 
-from app.schemas.subjects import SubjectCreate
+from sqlalchemy.orm import Session, joinedload
+from app.models.subject import Subject
+from app.schemas.subjects import SubjectCreate, SubjectUpdate
 from typing import List
 
-def create_subject(db:Session, subject: SubjectCreate, user_id: int) -> Subject:
+def create_subject(db: Session, subject: SubjectCreate, user_id: int) -> Subject:
     db_subject = Subject(
         name=subject.name,
         description=subject.description,
-        user_id=user_id
+        category_id=subject.category_id,
+        user_id=user_id,
     )
     db.add(db_subject)
     db.commit()
     db.refresh(db_subject)
     return db_subject
 
-def get_subjects(db: Session, user_id: int, skip: int = 0, limit: int = 100, include_hidden: bool = False) -> List[Subject]:
-    query = db.query(Subject).filter(Subject.user_id == user_id)
+def get_subjects(
+    db: Session,
+    user_id: int,
+    skip: int = 0,
+    limit: int = 100,
+    include_hidden: bool = False,
+) -> List[Subject]:
+    query = (
+        db.query(Subject)
+        .options(joinedload(Subject.category))
+        .filter(Subject.user_id == user_id)
+    )
 
     if not include_hidden:
-        query = query.filter(Subject.is_hidden.is_(False)) 
+        query = query.filter(Subject.is_hidden.is_(False))
     return query.offset(skip).limit(limit).all()
 
-def update_subject(db: Session, subject_id: int, user_id: int, subject_in: SubjectCreate)-> Subject | None:
-    db_subject = db.query(Subject).filter(Subject.id == subject_id, Subject.user_id == user_id).first() 
+def update_subject(
+    db: Session,
+    subject_id: int,
+    user_id: int,
+    subject_in: SubjectCreate | SubjectUpdate,
+) -> Subject | None:
+    db_subject = (
+        db.query(Subject)
+        .filter(Subject.id == subject_id, Subject.user_id == user_id)
+        .first()
+    )
     if not db_subject:
         return None
-    db_subject.name = subject_in.name
-    db_subject.description = subject_in.description
+
+    data = subject_in.model_dump(exclude_unset=True)
+    if "name" in data and data["name"] is not None:
+        db_subject.name = data["name"]
+    if "description" in data:
+        db_subject.description = data["description"]
+    if "category_id" in data:
+        db_subject.category_id = data["category_id"]
+
     db.commit()
     db.refresh(db_subject)
     return db_subject

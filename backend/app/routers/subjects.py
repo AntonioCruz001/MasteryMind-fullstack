@@ -6,6 +6,7 @@ from app import crud, models
 from app.database import get_db
 from app.core.deps import get_current_user
 from app.schemas.subjects import SubjectCreate, SubjectRead, SubjectHide
+from app.crud import category as crud_category
 # from app.crud.subject import create_subject, get_subjects
 
 router = APIRouter(
@@ -19,6 +20,11 @@ def create_subject(
     db: Session = Depends(get_db),
     current_user: models.User = Depends(get_current_user)
 ):
+    if subject.category_id is not None:
+        cat = crud_category.get_category_by_id(db, subject.category_id, current_user.id)
+        if not cat:
+            raise HTTPException(status_code=404, detail="Categoria não encontrada.")
+    
     return crud.create_subject(db=db, subject=subject, user_id=current_user.id)
 
 
@@ -50,11 +56,30 @@ def read_subject(
     return subject
 
 @router.put("/{subject_id}", response_model=SubjectRead)
-def update_subject(subject_id: int, subject_in: SubjectCreate, db: Session = Depends(get_db), current_User: models.User = Depends(get_current_user)):
-    updated = crud.update_subject(db = db, subject_id = subject_id, user_id= current_User.id, subject_in= subject_in)
+def update_subject(
+    subject_id: int,
+    subject_in: SubjectCreate, # ou SubjectUpdate, se quiser campos opcionais no PUT
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user),
+):
+    if subject_in.category_id is not None:
+        cat = crud_category.get_category_by_id(
+            db, subject_in.category_id, current_user.id
+        )
+        if not cat:
+            raise HTTPException(status_code=404, detail="Categoria não encontrada.")
+
+    updated = crud.update_subject(
+        db=db,
+        subject_id=subject_id,
+        user_id=current_user.id,
+        subject_in=subject_in,
+    )
     if not updated:
         raise HTTPException(status_code=404, detail="Assunto não encontrado.")
+
     return updated
+
 
 @router.delete("/{subject_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_subject(subject_id: int, db: Session = Depends(get_db),current_User: models.User = Depends(get_current_user) ):
@@ -80,3 +105,4 @@ def hide_toggle_subject_route(
     if not updated_subject:
         raise HTTPException(status_code=404, detail="Assunto não encontrado.")
     return updated_subject
+
