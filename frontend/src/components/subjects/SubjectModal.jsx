@@ -273,7 +273,7 @@ export default function SubjectModal({
                   disabled={isCreatingCategory}
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={handleConfirmNewCategory}
-                  className="bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white font-bold text-sm py-2.5 px-4 rounded-lg shadow-sm transition-all cursor-pointer shrink-0"
+                  className="bg-brandAltAccent hover:bg-brandAltAccentHover disabled:opacity-60 text-white font-bold text-sm py-2.5 px-4 rounded-lg shadow-sm transition-all cursor-pointer shrink-0"
                 >
                   {isCreatingCategory ? '...' : 'OK'}
                 </button>

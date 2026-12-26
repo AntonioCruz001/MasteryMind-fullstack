@@ -14,6 +14,8 @@
   /* Cor de Destaque / Accent */
   --color-brandAccent: #00b5d8;
   --color-brandAccentHover: #009cb8;
+  --color-brandAltAccent: #0084d1;
+  --color-brandAltAccentHover: #0069a8;
 
   /* Estrutura de Navegação / Header */
   --color-brandHeaderBg: #008099;

@@ -1,5 +1,7 @@
 import { cardParaRevisar } from '../../functions/IsAvailable';
 import { useCurrentTime } from "../../hooks/useCurrentTime";
+import Button from '../../components/ui/Button';
+import { useState } from 'react';
 
 export default function FlashcardContent({ fliped, handleClick, cardItem, feedback = null, ...props }) {
     const card = cardItem;
@@ -7,6 +9,8 @@ export default function FlashcardContent({ fliped, handleClick, cardItem, feedba
 
     const liberarTeste = false;
     const available = cardParaRevisar(card, currentTime, liberarTeste);
+
+    const [isOpenModalExplicacao, setIsOpenModalExplicacao] = useState(false);
 
     const getCardStyle = () => {
         if (feedback?.type === 'acerto') {
@@ -30,6 +34,11 @@ export default function FlashcardContent({ fliped, handleClick, cardItem, feedba
 
         return 'bg-stone-200 opacity-60 cursor-not-allowed';
     };
+
+    const handleOpenModalExplicacao = (e) => {
+        e.stopPropagation();
+        setIsOpenModalExplicacao(true);
+    }
 
     return (
         <div data-testId
@@ -61,13 +70,40 @@ export default function FlashcardContent({ fliped, handleClick, cardItem, feedba
                         </span>
                     )}
 
+                    {/* MODAL DE EXPLICAÇÂO AQUI ???? */}
+
                     {!fliped ? (
-                        <div className="w-full min-w-0 text-center whitespace-pre-wrap break-words">
-                            {card.front}
+                        <div className="grid h-full w-full grid-rows-[1fr_auto_1fr] items-center justify-items-center">
+                            <div aria-hidden="true" />
+
+                            <div className="w-full min-w-0 text-center whitespace-pre-wrap break-words">
+                                {card.front}
+                            </div>
+
+                            <div aria-hidden="true" className="h-9" />
                         </div>
                     ) : (
-                        <div className="w-full min-w-0 text-center whitespace-pre-wrap break-words">
-                            {card.back}
+                        <div className="grid h-full w-full grid-rows-[1fr_auto_1fr] items-center justify-items-center">
+                            <div aria-hidden="true" />
+
+                            <div className="w-full min-w-0 text-center whitespace-pre-wrap break-words">
+                                {card.back}
+                            </div>
+
+                            <div className="flex h-9 w-full items-end justify-center pt-2">
+                                <Button
+                                    btnType=""
+                                    title="Explicação !"
+                                    className="text-zinc-200 text-xs text-center font-bold
+                                     bg-brandAltAccent hover:bg-brandAltAccentHover 
+                                     rounded-md w-24 px-2 py-1
+                                     opacity-60 hover:opacity-80"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        handleOpenModalExplicacao(e);
+                                    }}
+                                />
+                            </div>
                         </div>
                     )}
                 </>
